@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Predictor</title>
+    <link rel="stylesheet" href="/static/web/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo-section">
+            <div class="logo-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div class="header-text">
+                <h1>Heart Disease Predictor</h1>
+                <p>AI-Powered Cardiovascular Risk Assessment</p>
+            </div>
+        </div>
+        <a href="/history/" class="btn-history">
+            <i class="fa-solid fa-clock-rotate-left"></i> History
+        </a>
+    </header>
+
+    <div class="container">
+        <!-- Stats Row -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Total Diagnoses</h3>
+                    <p id="statTotal">0</p>
+                </div>
+                <div class="stat-icon icon-blue">
+                    <i class="fa-regular fa-file-lines"></i>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>High Risk Cases</h3>
+                    <p id="statHighRisk">0</p>
+                </div>
+                <div class="stat-icon icon-red">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Positive Cases</h3>
+                    <p id="statPositive">0</p>
+                </div>
+                <div class="stat-icon icon-orange">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Negative Cases</h3>
+                    <p id="statNegative">0</p>
+                </div>
+                <div class="stat-icon icon-green">
+                    <i class="fa-regular fa-circle-check"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard-grid">
+            <!-- Left Column: Input Form -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fa-solid fa-notes-medical"></i>
+                    <div>
+                        <h2>Patient Health Data</h2>
+                        <p>Enter medical information for assessment</p>
+                    </div>
+                </div>
+
+                <form id="predictionForm">
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label>Patient Name (Optional)</label>
+                        <input type="text" name="patient_name" placeholder="Enter patient name">
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Age <i class="fa-regular fa-circle-question" title="Age in years"></i></label>
+                            <input type="number" name="age" required min="1" max="120" placeholder="1 - 120">
+                        </div>
+                        <div class="form-group">
+                            <label>Sex <i class="fa-regular fa-circle-question" title="Biological sex"></i></label>
+                            <select name="sex" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="1">Male</option>
+                                <option value="0">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Chest Pain Type <i class="fa-regular fa-circle-question"></i></label>
+                            <select name="cp" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="0">Typical Angina</option>
+                                <option value="1">Atypical Angina</option>
+                                <option value="2">Non-anginal Pain</option>
+                                <option value="3">Asymptomatic</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Resting BP (mm Hg) <i class="fa-regular fa-circle-question"></i></label>
+                            <input type="number" name="trestbps" required placeholder="90 - 200">
+                        </div>
+                        <div class="form-group">
+                            <label>Cholesterol (mg/dl) <i class="fa-regular fa-circle-question"></i></label>
+                            <input type="number" name="chol" required placeholder="100 - 600">
+                        </div>
+                        <div class="form-group">
+                            <label>Fasting Blood Sugar <i class="fa-regular fa-circle-question"></i></label>
+                            <select name="fbs" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="0">False (< 120 mg/dl)</option>
+                                <option value="1">True (> 120 mg/dl)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Resting ECG <i class="fa-regular fa-circle-question"></i></label>
+                            <select name="restecg" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="0">Normal</option>
+                                <option value="1">ST-T Wave Abnormality</option>
+                                <option value="2">Left Ventricular Hypertrophy</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Max Heart Rate <i class="fa-regular fa-circle-question"></i></label>
+                            <input type="number" name="thalach" required placeholder="60 - 220">
+                        </div>
+                        <div class="form-group">
+                            <label>Exercise Angina <i class="fa-regular fa-circle-question"></i></label>
+                            <select name="exang" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>ST Depression <i class="fa-regular fa-circle-question"></i></label>
+                            <input type="number" step="0.1" name="oldpeak" required placeholder="0 - 6">
+                        </div>
+                        <div class="form-group">
+                            <label>ST Slope <i class="fa-regular fa-circle-question"></i></label>
+                            <select name="slope" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="0">Upsloping</option>
+                                <option value="1">Flat</option>
+                                <option value="2">Downsloping</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Major Vessels <i class="fa-regular fa-circle-question"></i></label>
+                            <select name="ca" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Thalassemia <i class="fa-regular fa-circle-question"></i></label>
+                            <select name="thal" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="0">Unknown</option>
+                                <option value="1">Normal</option>
+                                <option value="2">Fixed Defect</option>
+                                <option value="3">Reversable Defect</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" id="predictBtn" class="btn-primary">
+                            <i class="fa-solid fa-heart-pulse"></i> Predict Risk
+                        </button>
+                        <button type="button" onclick="document.getElementById('predictionForm').reset()"
+                            class="btn-outline">
+                            <i class="fa-solid fa-rotate-right"></i> Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Column: Result -->
+            <div class="card" style="min-height: 600px;">
+                <div class="card-header">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    <div>
+                        <h2>Prediction Result</h2>
+                        <p>AI-powered heart disease risk assessment</p>
+                    </div>
+                </div>
+
+                <div id="resultPlaceholder" class="result-placeholder">
+                    <i class="fa-regular fa-heart"></i>
+                    <p>Enter patient data and click "Predict Risk"<br>to see the assessment result</p>
+                </div>
+
+                <div id="resultContent" class="result-content hidden">
+                    <div class="prediction-badge" id="predictionBadge">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span id="predictionText">Low Risk</span>
+                    </div>
+
+                    <div class="confidence-section">
+                        <div
+                            style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">
+                            <span>Confidence Score</span>
+                            <span id="probabilityText">0%</span>
+                        </div>
+                        <div class="progress-bg">
+                            <div id="probabilityBar" class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/web/script.js"></script>
+</body>
+
+</html>
